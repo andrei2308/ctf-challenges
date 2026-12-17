@@ -11,6 +11,7 @@
     "vuln-research": ["vulnerability-research/", "vulnerability research"],
     "achievements": ["achievements/", "results and rankings"],
     "whoami": ["whoami/", "about me"],
+    "ismctf2026": ["ismctf2026/", "ISM CTF 2026"],
     "unbreakable2026": ["unbreakable2026/", "Unbreakable 2026"],
     "rocsc2026": ["rocsc2026/", "ROCSC 2026"],
     "htb-university2025": ["HackTheBox-University2025/", "HTB University CTF 2025"],
