@@ -17,6 +17,7 @@ from mkdocs.utils import get_relative_url
 
 # folder, display name, year (None = training platform), tracks
 EVENTS = [
+    ("ismctf2026", "ISM CTF", 2026, "Pwn, reversing, forensics"),
     ("unbreakable2026", "Unbreakable", 2026, "Reversing, web, threat hunting, pwn"),
     ("rocsc2026", "ROCSC", 2026, "Web, pwn, OSINT, mobile, AI"),
     ("HackTheBox-University2025", "HTB University CTF", 2025, "Pwn, reversing, web, forensics"),

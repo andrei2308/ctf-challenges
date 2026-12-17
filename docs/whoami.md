@@ -9,7 +9,7 @@ hide:
 <span class="seal" aria-hidden="true">自己紹介</span>
 <div>
 <h1>whoami</h1>
-<p class="page-head__lede">Andrei. I play CTFs and do vulnerability research, and this is where the notes end up.</p>
+<p class="page-head__lede">Andrei. Offensive security and playing CTFs.</p>
 </div>
 </header>
 

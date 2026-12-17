@@ -32,5 +32,13 @@ hide:
 ## DefCamp CTF
 
 <ol class="ledger">
+<li><span class="ledger__result">1<small>st</small></span><span><span class="ledger__event">Unbreakable Agentic CTF</span></span></li>
+<li><span class="ledger__result">2<small>nd</small></span><span><span class="ledger__event">PingOfCloud village</span></span></li>
 <li><span class="ledger__result">37<small>/915</small></span><span><span class="ledger__event">Qualifiers</span><span class="ledger__note">Top 4.0% of the field.</span></span></li>
+</ol>
+
+## Flare CTF
+
+<ol class="ledger">
+<li><span class="ledger__result">1<small>st</small></span><span><span class="ledger__event">Flare CTF</span></span></li>
 </ol>
