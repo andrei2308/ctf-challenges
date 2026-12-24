@@ -1,12 +1,8 @@
 # pwnable.kr
 
-A progression-oriented archive of classic binary exploitation problems. This section works best as a structured path from introductory memory corruption into multi-step input, architecture, and ROP challenges.
-
 <!-- EVENT_META -->
 
 ## Beginner Level
-
-First-contact problems for memory corruption, validation bugs, and simple program logic attacks.
 
 | Challenge | Description |
 |-----------|-------------|
@@ -18,8 +14,6 @@ First-contact problems for memory corruption, validation bugs, and simple progra
 
 ## Intermediate Level
 
-More interesting input surfaces and architecture-specific reasoning.
-
 | Challenge | Description |
 |-----------|-------------|
 | [Random](./pwnable-random/description/) | Predictable randomness turned into exploit leverage. |
@@ -27,8 +21,6 @@ More interesting input surfaces and architecture-specific reasoning.
 | [Leg](./pwnable-leg/description/) | ARM assembly analysis and low-level behavior tracing. |
 
 ## Advanced Level
-
-Later-stage challenges built around ROP, probability abuse, and more careful control-flow planning.
 
 | Challenge | Description |
 |-----------|-------------|

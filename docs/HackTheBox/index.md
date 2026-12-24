@@ -1,20 +1,14 @@
 # Hack The Box
 
-Platform writeups covering a compact but varied set of challenges across blockchain, cryptography, pwn, reversing, and web. This section reads more like a curated selection than a full archive.
-
 <!-- EVENT_META -->
 
 ## Blockchain
-
-Smallest category here, but useful for showing breadth beyond the usual CTF core.
 
 | Challenge | Description |
 |-----------|-------------|
 | [DistractAndDestroy](./blockchain/DistractAndDestroy/description/) | Smart-contract exploitation and transaction-level reasoning. |
 
 ## Crypto
-
-A mix of introductory and more interesting cryptographic problem solving, from basic ciphers to protocol analysis.
 
 | Challenge | Description |
 |-----------|-------------|
@@ -25,15 +19,11 @@ A mix of introductory and more interesting cryptographic problem solving, from b
 
 ## Pwn
 
-Short binary section centered on direct exploitation rather than allocator-heavy internals.
-
 | Challenge | Description |
 |-----------|-------------|
 | [CubeMadness1](./pwn/CubeMadness1/description/) | Binary exploitation with a focused control-flow abuse path. |
 
 ## Reversing
-
-Classic program analysis challenges covering logic recovery, decryption, and credential extraction.
 
 | Challenge | Description |
 |-----------|-------------|
@@ -42,8 +32,6 @@ Classic program analysis challenges covering logic recovery, decryption, and cre
 | [SpookyPass](./reversing/SpookyPass/description/) | Password extraction and program state analysis. |
 
 ## Web
-
-Application-layer exploitation with a small but useful pair of targets.
 
 | Challenge | Description |
 |-----------|-------------|

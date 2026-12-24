@@ -7,8 +7,8 @@ hide:
 
 <section class="hero" aria-label="Introduction">
 <div class="hero__copy">
-<h1 class="hero__name"><ruby>Andrei<rt>アンドレイ</rt></ruby></h1>
-<p class="hero__lede">I play CTFs, mostly web, reverse engineering and binary exploitation, and write up how each challenge was solved, dead ends included. Real-world vulnerability research lives here too.</p>
+<h1 class="hero__name">Andrei</h1>
+<p class="hero__lede">I play CTFs, mostly web, reverse engineering and binary exploitation. I also do vulnerability research.</p>
 </div>
 <div class="term" id="term">
 <div class="term__bar"><span><b>andrei</b>@ctf</span><span>zsh</span></div>
@@ -23,14 +23,13 @@ hide:
 <input class="term__input" id="term-cmd" type="text" spellcheck="false" autocapitalize="off" placeholder="try: help">
 </form>
 </div>
-<span class="hero__spine" aria-hidden="true">セキュリティ研究</span>
 </section>
 
 <nav class="doors" aria-label="Sections">
-<a class="door" href="ctfs/"><span class="seal" aria-hidden="true">記録</span><span class="door__name">CTFs</span><span class="door__desc"><!-- CTF_COUNT --> writeups from <!-- EVENT_COUNT --> competitions and training platforms.</span></a>
-<a class="door" href="vulnerability-research/"><span class="seal" aria-hidden="true">研究</span><span class="door__name">Vuln Research</span><span class="door__desc">Root-cause analysis of bugs in real software.</span></a>
-<a class="door" href="achievements/"><span class="seal" aria-hidden="true">実績</span><span class="door__name">Achievements</span><span class="door__desc">Top 10 at the ROCSC 2026 and Unbreakable qualifiers.</span></a>
-<a class="door" href="whoami/"><span class="seal" aria-hidden="true">自己紹介</span><span class="door__name">whoami</span><span class="door__desc">Who writes this, and how the writeups are made.</span></a>
+<a class="door" href="ctfs/"><span class="door__name">CTFs</span><span class="door__desc"><!-- CTF_COUNT --> writeups from <!-- EVENT_COUNT --> competitions and training platforms.</span></a>
+<a class="door" href="vulnerability-research/"><span class="door__name">Vuln Research</span><span class="door__desc">Root-cause analysis of bugs in real software.</span></a>
+<a class="door" href="achievements/"><span class="door__name">Achievements</span><span class="door__desc">Top 10 at the ROCSC 2026 and Unbreakable qualifiers.</span></a>
+<a class="door" href="whoami/"><span class="door__name">whoami</span><span class="door__desc">About me.</span></a>
 </nav>
 
 <figure class="nightscape" role="img" aria-label="ASCII art: city rooftops at night, power lines crossing a full moon, a cat asleep on a roof, one window lit green.">
@@ -64,5 +63,5 @@ hide:
 <i class="b">|</i> <i class="b">.</i>  <i class="b">.</i>  <i class="l">#</i> <i class="b">|</i> <i class="b">|</i> <i class="l">#</i>  <i class="l">#</i>  <i class="b">.</i>  <i class="l">#</i>   <i class="b">||</i> <i class="b">.</i>  <i class="b">.</i> <i class="b">||</i> <i class="b">.</i>  <i class="b">.</i>  <i class="b">.</i>  <i class="b">.</i> <i class="b">|</i> <i class="b">|</i>        <i class="b">||</i>                <i class="b">||</i>       <i class="b">|</i> <i class="b">|</i>             <i class="b">||</i> <i class="b">.</i>  <i class="b">.</i>  <i class="b">.</i>  <i class="b">||</i>        <i class="b">|</i> <i class="b">|</i>     <i class="b">||</i> <i class="b">.</i>  <i class="b">.</i>  <i class="b">.</i>   <i class="b">||</i>         <i class="b">|</i> <i class="b">|</i>
 <i class="b">|</i>         <i class="b">|</i> <i class="b">|</i>              <i class="b">||</i>      <i class="b">||</i>            <i class="b">|</i> <i class="b">|</i> <i class="b">.</i>  <i class="l">#</i>   <i class="b">||</i> <i class="b">.</i>  <i class="b">.</i>  <i class="l">#</i>  <i class="b">.</i>  <i class="b">.</i>  <i class="b">||</i> <i class="b">.</i>  <i class="b">.</i>  <i class="b">|</i> <i class="b">|</i> <i class="l">#</i>  <i class="b">.</i>  <i class="b">.</i>  <i class="b">.</i>  <i class="b">||</i>          <i class="b">||</i> <i class="b">.</i>  <i class="l">#</i>   <i class="b">|</i> <i class="b">|</i> <i class="b">.</i>   <i class="b">||</i>           <i class="b">||</i> <i class="b">.</i>  <i class="b">.</i>  <i class="l">#</i> <i class="b">|</i> <i class="b">|</i>
 <i class="b">|_________|_|______________||______||____________|_|________||________________||_______|_|_____________||__________||________|_|_____||___________||_________|_|</i></pre>
-<figcaption><span lang="ja">今夜もデバッグ中。</span> debugging again tonight.</figcaption>
+<figcaption>debugging again tonight.</figcaption>
 </figure>

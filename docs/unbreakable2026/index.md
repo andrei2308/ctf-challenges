@@ -1,12 +1,8 @@
 # Unbreakable 2026
 
-Selected writeups from the Unbreakable qualification phase, with the strongest material concentrated in reverse engineering, web exploitation, threat hunting, and low-level memory corruption.
-
 <!-- EVENT_META -->
 
 ## Forensics and Cryptography
-
-Challenge recoveries focused on evidence extraction, encrypted artifacts, and post-incident reconstruction.
 
 | Challenge | Description |
 |-----------|-------------|
@@ -14,8 +10,6 @@ Challenge recoveries focused on evidence extraction, encrypted artifacts, and po
 | [Ram Vault Beacon Malware](./ram-vault-beacon-malware/writeup/) | Memory dump analysis for malware behavior and artifact extraction. |
 
 ## Web
-
-Input filter bypasses, browser-side execution chains, and race-condition driven exploitation.
 
 | Challenge | Description |
 |-----------|-------------|
@@ -25,8 +19,6 @@ Input filter bypasses, browser-side execution chains, and race-condition driven 
 
 ## Threat Hunting
 
-Alert triage and evidence-driven investigation from telemetry, logs, and event timelines.
-
 | Challenge | Description |
 |-----------|-------------|
 | [control](./control/writeup/) | Alert analysis with emphasis on signal extraction over noise. |
@@ -34,15 +26,11 @@ Alert triage and evidence-driven investigation from telemetry, logs, and event t
 
 ## Pwn
 
-Memory corruption with a smaller count here, but higher density in technique and exploit detail.
-
 | Challenge | Description |
 |-----------|-------------|
 | [atypical-heap-reevenge](./atypical-heap-reevenge/writeup/) | Out-of-bounds read, metadata corruption, and an eventual arbitrary read-write primitive. |
 
 ## Reverse Engineering
-
-The strongest section in this event, ranging from custom crypto analysis to heavily obfuscated Windows binaries.
 
 | Challenge | Description |
 |-----------|-------------|

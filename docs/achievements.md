@@ -6,11 +6,7 @@ hide:
 ---
 
 <header class="page-head">
-<span class="seal" aria-hidden="true">実績</span>
-<div>
 <h1>Achievements</h1>
-<p class="page-head__lede">Competition results. Place first, then the size of the field.</p>
-</div>
 </header>
 
 ## ROCSC
@@ -25,8 +21,8 @@ hide:
 ## Unbreakable
 
 <ol class="ledger">
-<li><span class="ledger__result">10<small>/294</small></span><span><span class="ledger__event">Qualifiers</span><span class="ledger__note">294 teams. Top 3.4%.</span></span></li>
-<li><span class="ledger__result">8<small>/18</small></span><span><span class="ledger__event">Finals</span><span class="ledger__note">Among the 18 qualified teams.</span></span></li>
+<li><span class="ledger__result">10<small>/294</small></span><span><span class="ledger__event">Qualifiers</span><span class="ledger__note">Top 3.4% of the field.</span></span></li>
+<li><span class="ledger__result">8<small>/18</small></span><span><span class="ledger__event">Finals</span></span></li>
 </ol>
 
 ## DefCamp CTF

@@ -1,12 +1,8 @@
 # CyberEDU
 
-The broadest training-oriented section in the repository, with especially strong density in pwn. It works well as a progression path from fundamentals into more specialized binary exploitation techniques.
-
 <!-- EVENT_META -->
 
 ## Cryptography
-
-Foundational crypto challenges covering substitution, padding, and basic protocol mistakes.
 
 | Challenge | Description |
 |-----------|-------------|
@@ -16,8 +12,6 @@ Foundational crypto challenges covering substitution, padding, and basic protoco
 
 ## Forensics
 
-Artifact inspection and host-level evidence recovery.
-
 | Challenge | Description |
 |-----------|-------------|
 | [east](./forensics/east/description/) | Digital investigation with a focus on artifact discovery. |
@@ -26,15 +20,11 @@ Artifact inspection and host-level evidence recovery.
 
 ## Misc
 
-Small category, useful mainly as a break from the heavier binary and crypto material.
-
 | Challenge | Description |
 |-----------|-------------|
 | [alien-console](./misc/alien-console/description/) | General challenge-solving with a less standard attack surface. |
 
 ## Pwn
-
-Core of the CyberEDU section, ranging from format strings and canaries to heap primitives, TLS abuse, and VM-like targets.
 
 | Challenge | Description |
 |-----------|-------------|
@@ -54,8 +44,6 @@ Core of the CyberEDU section, ranging from format strings and canaries to heap p
 
 ## Reverse Engineering
 
-Smaller reversing section focused on logic recovery and puzzle structure.
-
 | Challenge | Description |
 |-----------|-------------|
 | [mathematics](./rev_engineering/mathematics/description/) | Algorithm recovery through program inspection. |
@@ -63,16 +51,12 @@ Smaller reversing section focused on logic recovery and puzzle structure.
 
 ## Steganography
 
-Hidden-data extraction and media-based signal recovery.
-
 | Challenge | Description |
 |-----------|-------------|
 | [coffee-time](./steganography/coffee-time/description/) | Hidden data extraction from a non-obvious carrier. |
 | [flag-is-hidden](./steganography/flag-is-hidden/description/) | Steganographic recovery workflow with practical tooling. |
 
 ## Web
-
-Smaller application-security subset focused on reconnaissance and protocol abuse.
 
 | Challenge | Description |
 |-----------|-------------|

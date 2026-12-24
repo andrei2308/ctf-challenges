@@ -399,40 +399,11 @@ body::before {
 .md-typeset .md-button--primary:focus { background: #ffffff; border-color: #ffffff; color: var(--ink); }
 
 /* ===========================================================================
-   Seal: a hanko-style kanji stamp. 2 kanji = one column, 4 = two columns
-   read right-to-left, like a real seal.
-   =========================================================================== */
-.seal {
-  --s: 0.95rem;
-  flex: none;
-  display: inline-block;
-  box-sizing: content-box;
-  writing-mode: vertical-rl;
-  height: calc(var(--s) * 2.08);
-  padding: 0.32rem;
-  border: 1.5px solid var(--washi);
-  color: var(--washi);
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: var(--s);
-  line-height: 1.04;
-  letter-spacing: 0.04em;
-  text-align: center;
-  user-select: none;
-}
-
-/* ===========================================================================
    Page heads (CTFs, Vuln research, Achievements, whoami)
    =========================================================================== */
-.page-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.1rem;
-  margin: 0.4rem 0 2.2rem;
-}
-.page-head .seal { margin-top: 0.45rem; }
-.md-typeset .page-head h1 { margin: 0 0 0.35rem; }
-.md-typeset .page-head__lede { margin: 0; max-width: 36rem; color: var(--mute); }
+.page-head { margin: 0.4rem 0 2.2rem; }
+.md-typeset .page-head h1 { margin: 0; }
+.md-typeset .page-head__lede { margin: 0.35rem 0 0; max-width: 36rem; color: var(--mute); }
 
 /* ===========================================================================
    HOME: title card hero
@@ -467,32 +438,12 @@ body::before {
   color: var(--washi);
   margin: 0 0 1.1rem;
 }
-.hero__name ruby { ruby-position: over; ruby-align: center; }
-.hero__name rt {
-  font-family: var(--body);
-  font-weight: 500;
-  font-size: 0.17em;
-  letter-spacing: 0.42em;
-  color: var(--mute);
-  padding-bottom: 0.35em;
-}
 .md-typeset .hero__lede {
   max-width: 27rem;
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.7;
   color: var(--text);
-}
-.hero__spine {
-  position: absolute;
-  top: 2.6rem;
-  right: -1.6rem;
-  writing-mode: vertical-rl;
-  font-family: var(--body);
-  font-size: 0.58rem;
-  letter-spacing: 0.5em;
-  color: var(--mute);
-  user-select: none;
 }
 
 /* ---- terminal ---------------------------------------------------------- */
@@ -562,25 +513,22 @@ body::before {
 }
 .md-typeset .door {
   display: grid;
-  grid-template-rows: auto auto 1fr;
-  gap: 0.55rem;
-  padding: 1.1rem 0 0.4rem;
+  grid-template-rows: auto 1fr;
+  gap: 0.45rem;
+  padding: 1rem 0 0.4rem;
   border-top: 1px solid var(--line-2);
   color: var(--text);
   text-decoration: none;
   transition: border-color 0.2s var(--ease);
 }
-.door .seal { --s: 0.85rem; border-color: var(--line-2); color: var(--mute); transition: color 0.2s var(--ease), border-color 0.2s var(--ease); justify-self: start; }
 .door__name {
   font-family: var(--display);
   font-weight: 700;
   font-size: 1.15rem;
   color: var(--washi);
-  margin-top: 0.3rem;
 }
 .door__desc { font-size: 0.74rem; line-height: 1.6; color: var(--mute); }
 .md-typeset .door:hover { border-top-color: var(--washi); color: var(--text); }
-.door:hover .seal { color: var(--washi); border-color: var(--washi); }
 .door:hover .door__desc { color: var(--text); }
 
 /* ---- night scene (ASCII) ---------------------------------------------- */
@@ -634,7 +582,6 @@ body::before {
   color: var(--mute);
   text-align: right;
 }
-.nightscape figcaption span { font-family: var(--display); font-weight: 700; font-size: 0.8rem; color: var(--text); margin-right: 0.5rem; }
 
 /* ===========================================================================
    Row lists: CTF events, research entries
@@ -813,7 +760,6 @@ body::before {
    =========================================================================== */
 @media screen and (max-width: 60em) {
   .md-typeset .hero { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; padding-top: 1.6rem; }
-  .hero__spine { display: none; }
   .md-typeset .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
   .md-typeset .rows--events a,
   .md-typeset .rows--events .rows__head { grid-template-columns: 2.6rem minmax(0, 1fr) 3rem; }
@@ -824,9 +770,7 @@ body::before {
 }
 @media screen and (max-width: 30em) {
   .md-typeset .doors { grid-template-columns: minmax(0, 1fr); }
-  .md-typeset .door { grid-template-columns: 3.4rem minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 0.6rem; }
-  .door .seal { grid-row: 1 / 3; }
-  .door__name { margin-top: 0; }
+  .md-typeset .door { padding-bottom: 1.1rem; }
   .md-typeset .ledger > li { grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1rem; }
   .ledger__result { font-size: 1.4rem; }
   .md-typeset .idcard { grid-template-columns: 5rem minmax(0, 1fr); }

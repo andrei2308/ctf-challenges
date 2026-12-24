@@ -1,12 +1,8 @@
 # Hack The Box University 2025
 
-Competition writeups from the HTB university event, centered on binary exploitation, reversing, web, and forensic investigation with a tighter challenge count and more direct solves.
-
 <!-- EVENT_META -->
 
 ## Forensics
-
-Evidence collection and file-analysis challenges built around reconstruction rather than pure exploitation.
 
 | Challenge | Description |
 |-----------|-------------|
@@ -14,8 +10,6 @@ Evidence collection and file-analysis challenges built around reconstruction rat
 | [santa_giveaway](./forensics/santa_giveaway/description/) | File analysis and extraction with a cleaner evidence chain. |
 
 ## Pwn
-
-Exploitation-focused tasks with shellcode, crash analysis, and direct binary abuse.
 
 | Challenge | Description |
 |-----------|-------------|
@@ -25,16 +19,12 @@ Exploitation-focused tasks with shellcode, crash analysis, and direct binary abu
 
 ## Reverse Engineering
 
-Binary logic recovery and lower-level code reconstruction from compiled artifacts.
-
 | Challenge | Description |
 |-----------|-------------|
 | [cloudy_core](./reverse_engineering/cloudy_core/description/) | Binary analysis with emphasis on behavioral recovery. |
 | [startshard_reassembly](./reverse_engineering/startshard_reassembly/description/) | Assembly-level reconstruction and reasoning from fragmented logic. |
 
 ## Web
-
-Smaller web section, but useful for balancing the event against the binary-heavy material.
 
 | Challenge | Description |
 |-----------|-------------|
