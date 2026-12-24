@@ -647,6 +647,8 @@ body::before {
   font-size: 0.68rem;
   color: var(--mute);
 }
+.md-typeset .byline { margin: -0.6rem 0 1.8rem; font-family: var(--mono); font-size: 0.68rem; color: var(--mute); }
+.md-typeset .writeup-hero .byline { margin: 0 0 0.8rem; }
 .event-meta b { color: var(--washi); font-weight: 500; }
 .event-meta span + span { padding-left: 1rem; border-left: 1px solid var(--line-2); }
 
@@ -771,6 +773,7 @@ body::before {
 @media screen and (max-width: 30em) {
   .md-typeset .doors { grid-template-columns: minmax(0, 1fr); }
   .md-typeset .door { padding-bottom: 1.1rem; }
+  .event-meta span + span { padding-left: 0; border-left: none; }
   .md-typeset .ledger > li { grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1rem; }
   .ledger__result { font-size: 1.4rem; }
   .md-typeset .idcard { grid-template-columns: 5rem minmax(0, 1fr); }
