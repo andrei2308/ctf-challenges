@@ -2,12 +2,6 @@
 
 <!-- EVENT_META -->
 
-## Mathematical
-
-| Challenge | Description |
-|-----------|-------------|
-| [mathrix](./mathrix/) | Matrix cryptography and Jordan-form reasoning over finite fields. |
-
 ## Web
 
 | Challenge | Description |

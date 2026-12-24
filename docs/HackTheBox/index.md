@@ -36,4 +36,3 @@
 | Challenge | Description |
 |-----------|-------------|
 | [FlagCommand](./web/FlagCommand/description/) | Command execution or application logic abuse in a constrained web target. |
-| [Spookifier](./web/Spookifier/description/) | Reserved writeup page for a web challenge already represented in the archive. |

@@ -18,12 +18,6 @@
 | [victim](./forensics/victim/description/) | Incident analysis and reconstruction from available traces. |
 | [zanger](./forensics/zanger/description/) | Forensic artifact extraction with a narrower evidence trail. |
 
-## Misc
-
-| Challenge | Description |
-|-----------|-------------|
-| [alien-console](./misc/alien-console/description/) | General challenge-solving with a less standard attack surface. |
-
 ## Pwn
 
 | Challenge | Description |

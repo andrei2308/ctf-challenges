@@ -3,10 +3,17 @@ site_url: https://andrei2308.github.io/ctf-challenges/
 site_description: CTF writeups and vulnerability research by andrei. Web, reverse engineering, binary exploitation.
 site_author: andrei
 edit_uri: ""
+
+# kept in the repo but not published; also left out of the nav and counts
+exclude_docs: |
+  /cyberedu/misc/alien-console/
+  /HackTheBox/web/Spookifier/
+  /rocsc2025/mathrix/
+
 copyright: Writeups cover retired or publishable challenges and are for educational use.
 
-# The CTFs entry is expanded at build time by hooks/site.py into one section
-# per event with all of its writeups. Add events in the EVENTS list there.
+# The CTFs entry is expanded at build time by hooks/site.py: split by who
+# wrote the writeups, then one section per event. Add events in the EVENTS list there.
 nav:
   - Home: index.md
   - CTFs: ctfs/index.md

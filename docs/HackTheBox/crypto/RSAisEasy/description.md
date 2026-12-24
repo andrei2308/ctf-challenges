@@ -1,7 +1,3 @@
-Here is a cleaned up, verified, and enhanced version of your description in proper Markdown format for use in a `description.md` file on GitHub:
-
----
-
 # 🔐 Cryptography CTF Challenge: RSAisEasy
 
 ## 🧩 Challenge Description

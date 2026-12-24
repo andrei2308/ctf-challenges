@@ -2,10 +2,12 @@
 drop a new writeup folder into an event and it shows up in the nav and the
 counts on the next build.
 
-- on_config: expands the `CTFs` nav entry into one section per event, each
-  listing its writeups (grouped by category folder where the event has them).
+- on_config: expands the `CTFs` nav entry into author sections (see AUTHORS),
+  then one section per event, each listing its writeups (grouped by category
+  folder where the event has them).
+- on_page_content: adds the author label under the title of each writeup.
 - placeholders filled in page markdown:
-    <!-- CTF_EVENTS -->     events table on ctfs/index.md
+    <!-- CTF_EVENTS -->     events tables on ctfs/index.md, one per author
     <!-- EVENT_META -->     count + tracks line on each event's index.md
     <!-- CTF_COUNT -->      total CTF writeups (home page)
     <!-- EVENT_COUNT -->    number of events/platforms (home page)
@@ -15,18 +17,21 @@ import os
 
 from mkdocs.utils import get_relative_url
 
-# folder, display name, year (None = training platform), tracks
+# folder, display name, year (None = training platform), tracks, author
 EVENTS = [
-    ("ismctf2026", "ISM CTF", 2026, "Pwn, reversing, forensics"),
-    ("unbreakable2026", "Unbreakable", 2026, "Reversing, web, threat hunting, pwn"),
-    ("rocsc2026", "ROCSC", 2026, "Web, pwn, OSINT, mobile, AI"),
-    ("HackTheBox-University2025", "HTB University CTF", 2025, "Pwn, reversing, web, forensics"),
-    ("rocsc2025", "ROCSC", 2025, "Math, web, OSINT"),
-    ("ismctf2025", "ISM CTF", 2025, "Reversing"),
-    ("HackTheBox", "Hack The Box", None, "Crypto, reversing, web, pwn, blockchain"),
-    ("cyberedu", "CyberEDU", None, "Pwn, crypto, forensics, web, stego"),
-    ("pwnable.kr", "pwnable.kr", None, "Binary exploitation, beginner to advanced"),
+    ("ismctf2026", "ISM CTF", 2026, "Pwn, reversing, forensics", "me"),
+    ("unbreakable2026", "Unbreakable", 2026, "Reversing, web, threat hunting, pwn", "ai"),
+    ("rocsc2026", "ROCSC", 2026, "Web, pwn, OSINT, mobile, AI", "ai"),
+    ("HackTheBox-University2025", "HTB University CTF", 2025, "Pwn, reversing, web, forensics", "ai"),
+    ("rocsc2025", "ROCSC", 2025, "Web, OSINT", "ai"),
+    ("ismctf2025", "ISM CTF", 2025, "Reversing", "me"),
+    ("HackTheBox", "Hack The Box", None, "Crypto, reversing, web, pwn, blockchain", "ai"),
+    ("cyberedu", "CyberEDU", None, "Pwn, crypto, forensics, web, stego", "me"),
+    ("pwnable.kr", "pwnable.kr", None, "Binary exploitation, beginner to advanced", "ai"),
 ]
+
+# who wrote the writeups of an event; also the order of the sections
+AUTHORS = [("me", "Written by me"), ("ai", "Written with AI")]
 
 CATEGORY_LABELS = {
     "blockchain": "Blockchain",
@@ -54,7 +59,7 @@ def _esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
-def _scan(docs_dir, folder):
+def _scan(docs_dir, folder, exclude):
     base = os.path.join(docs_dir, folder)
     out = []
     for root, dirs, files in os.walk(base):
@@ -63,7 +68,7 @@ def _scan(docs_dir, folder):
             if not fn.endswith(".md"):
                 continue
             rel = os.path.relpath(os.path.join(root, fn), docs_dir).replace(os.sep, "/")
-            if rel == folder + "/index.md":
+            if rel == folder + "/index.md" or (exclude and exclude.match_file(rel)):
                 continue
             mid = rel.split("/")[1:-1]
             if not mid:
@@ -75,6 +80,10 @@ def _scan(docs_dir, folder):
             out.append((cat, name, rel))
     out.sort(key=lambda e: (CATEGORY_LABELS.get(e[0], e[0] or ""), e[1].lower()))
     return out
+
+
+def _events_by(author):
+    return [e for e in EVENTS if e[4] == author and e[0] in _EVENTS]
 
 
 # --------------------------------------------------------------------- nav --
@@ -93,17 +102,19 @@ def _event_nav(folder, entries):
 def on_config(config):
     docs_dir = config["docs_dir"]
     _EVENTS.clear()
-    for folder, _, _, _ in EVENTS:
+    for folder, *_ in EVENTS:
         if os.path.isfile(os.path.join(docs_dir, folder, "index.md")):
-            _EVENTS[folder] = _scan(docs_dir, folder)
+            _EVENTS[folder] = _scan(docs_dir, folder, config["exclude_docs"])
 
     nav = config.get("nav") or []
     for i, item in enumerate(nav):
         if isinstance(item, dict) and "CTFs" in item and isinstance(item["CTFs"], str):
             section = [item["CTFs"]]
-            for folder, name, year, _ in EVENTS:
-                if folder in _EVENTS:
-                    section.append({_label(name, year): _event_nav(folder, _EVENTS[folder])})
+            for author, title in AUTHORS:
+                section.append({title: [
+                    {_label(e[1], e[2]): _event_nav(e[0], _EVENTS[e[0]])}
+                    for e in _events_by(author)
+                ]})
             nav[i] = {"CTFs": section}
     return config
 
@@ -119,20 +130,16 @@ def _count_label(n):
 
 
 def _events_table(files, page):
-    groups = [
-        ("Competitions", [e for e in EVENTS if e[2] and e[0] in _EVENTS], "year"),
-        ("Training platforms", [e for e in EVENTS if not e[2] and e[0] in _EVENTS], ""),
-    ]
     out = []
-    for title, events, year_head in groups:
+    for author, title in AUTHORS:
+        events = _events_by(author)
         if not events:
             continue
         rows = [
-            '<li class="rows__headrow"><div class="rows__head"><span>%s</span><span>name</span>'
+            '<li class="rows__headrow"><div class="rows__head"><span>year</span><span>name</span>'
             '<span class="row__tracks">tracks</span><span class="row__meta--end">writeups</span></div></li>'
-            % year_head
         ]
-        for folder, name, year, tracks in events:
+        for folder, name, year, tracks, _ in events:
             rows.append(
                 '<li><a href="%s"><span class="row__meta">%s</span><span class="row__name">%s</span>'
                 '<span class="row__tracks">%s</span><span class="row__count">%d</span></a></li>'
@@ -144,11 +151,11 @@ def _events_table(files, page):
 
 
 def _event_meta(folder):
-    for d, _, year, tracks in EVENTS:
+    for d, _, _, tracks, author in EVENTS:
         if d == folder:
-            return ('<p class="event-meta"><span><b>%d</b> %s</span><span>%s</span></p>'
+            return ('<p class="event-meta"><span><b>%d</b> %s</span><span>%s</span><span>%s</span></p>'
                     % (len(_EVENTS[folder]), "writeup" if len(_EVENTS[folder]) == 1 else "writeups",
-                       _esc(tracks)))
+                       _esc(tracks), dict(AUTHORS)[author]))
     return ""
 
 
@@ -171,3 +178,14 @@ def on_page_markdown(markdown, page, config, files):
         markdown = markdown.replace("<!-- EVENT_COUNT -->", str(len(_EVENTS)))
 
     return markdown
+
+
+def on_page_content(html, page, config, files):
+    folder, _, rest = page.file.src_uri.partition("/")
+    author = next((e[4] for e in EVENTS if e[0] == folder), None)
+    if author is None or rest == "index.md":
+        return html
+    label = '<p class="byline">%s</p>' % dict(AUTHORS)[author]
+    # pages without their own h1 get one from the theme, right above the content
+    head, h1_end, tail = html.partition("</h1>")
+    return head + h1_end + label + tail if h1_end else label + html
