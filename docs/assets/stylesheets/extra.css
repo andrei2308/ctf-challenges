@@ -566,6 +566,7 @@ body::before {
 .nightscape i { font-style: normal; }
 .nightscape .s { color: #5c5f5c; }
 .nightscape .m { color: var(--washi); }
+.nightscape .m--dark { color: #2a2d2b; }
 .nightscape .w,
 .nightscape .p { color: var(--mute); }
 .nightscape .b { color: #454946; }
@@ -634,6 +635,15 @@ body::before {
 .rows--events .row__name { font-family: var(--display); font-weight: 700; font-size: 1.02rem; }
 .rows--events .row__tracks { font-size: 0.74rem; color: var(--mute); min-width: 0; }
 .rows--events .row__count { font-family: var(--mono); font-size: 0.8rem; color: var(--washi); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* writeups of one event: category | name. The category shows on the first row
+   of its group; the repeats stay in the markup and appear on hover. */
+.md-typeset .rows--writeups { border-top: 1px solid var(--line-2); }
+.md-typeset .rows--writeups a { grid-template-columns: 6.5rem minmax(0, 1fr); }
+.md-typeset .rows--flat a { grid-template-columns: minmax(0, 1fr); }
+.row__meta--same { opacity: 0; transition: opacity 0.15s var(--ease); }
+.md-typeset .rows a:hover .row__meta--same,
+.md-typeset .rows a:focus-visible .row__meta--same { opacity: 1; }
 
 /* research entries: title | note */
 .md-typeset .rows--entries a { grid-template-columns: minmax(0, 1fr) auto; }

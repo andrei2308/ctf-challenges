@@ -32,7 +32,7 @@ hide:
 <a class="door" href="whoami/"><span class="door__name">whoami</span><span class="door__desc">About me.</span></a>
 </nav>
 
-<figure class="nightscape" role="img" aria-label="ASCII art: city rooftops at night, power lines crossing a full moon, a cat asleep on a roof, one window lit green.">
+<figure class="nightscape" role="img" aria-label="ASCII art: city rooftops at night, power lines crossing the moon, a cat asleep on a roof, one window lit green.">
 <pre aria-hidden="true">    <i class="s">`</i>                                                                 <i class="s">`</i>          <i class="s">`</i>
                     <i class="s">`</i>   <i class="s">.</i>                                                                    <i class="s">'</i>                     <i class="s">.</i>  <i class="m">=+++*********</i>                   <i class="s">'</i>
 <i class="s">.</i>    <i class="s">+</i>                                           <i class="s">'</i>        <i class="s">.</i>                               <i class="s">.</i>                 <i class="s">`</i>   <i class="s">.</i>  <i class="m">==++***%%%%%%%%%%%*</i>

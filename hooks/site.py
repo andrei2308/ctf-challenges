@@ -9,6 +9,7 @@ counts on the next build.
 - placeholders filled in page markdown:
     <!-- CTF_EVENTS -->     events tables on ctfs/index.md, one per author
     <!-- EVENT_META -->     count + tracks line on each event's index.md
+    <!-- EVENT_WRITEUPS --> list of the event's writeups on its index.md
     <!-- CTF_COUNT -->      total CTF writeups (home page)
     <!-- EVENT_COUNT -->    number of events/platforms (home page)
 """
@@ -47,6 +48,41 @@ CATEGORY_LABELS = {
     "web": "Web",
 }
 
+# categories for events whose writeups are not sorted into category folders
+CATEGORIES = {
+    "rocsc2026": {
+        "Crypto": ["fifteen-minutes"],
+        "Web": ["Y", "open-tellmewhy"],
+        "OSINT": ["museum", "wonderful-strangers", "art-gallery-heist"],
+        "Pwn": ["directory", "ropy", "oshi"],
+        "Mobile": ["avault", "in-search-of-a-lost-note"],
+        "Network": ["chimera-void"],
+        "AI": ["session-gpt"],
+        "Misc": ["jail", "clanker-casino"],
+        "Stego": ["echoes-of-the-past"],
+    },
+    "unbreakable2026": {
+        "Forensics": ["tokio-magic", "ram-vault-beacon-malware"],
+        "Web": ["demolition", "minegamble", "svfgp"],
+        "Threat hunting": ["control", "unholy-land"],
+        "Pwn": ["atypical-heap-reevenge"],
+        "Reversing": ["jumpy", "substrate", "the-flag-is-a-lie"],
+    },
+    "rocsc2025": {
+        "Web": ["formula1", "fruit-salad"],
+        "OSINT": ["exfill-very funny"],
+    },
+    "ismctf2025": {"Reversing": ["crackmeifyoucan"]},
+}
+
+# folder name -> challenge name, where the two differ
+NAMES = {
+    "gta6": "FreeGTAVI",
+    "keygen": "Keygen",
+    "reaping": "Reaping",
+    "vmlandcousin": "WelcomeToVMsLandCousin",
+}
+
 # event folder -> [(category or None, challenge name, src path)]
 _EVENTS = {}
 
@@ -77,6 +113,7 @@ def _scan(docs_dir, folder, exclude):
                 cat, name = None, mid[0]
             else:
                 cat, name = mid[0], mid[-1]
+            name = NAMES.get(name, name.replace("pwnable-", "", 1))
             out.append((cat, name, rel))
     out.sort(key=lambda e: (CATEGORY_LABELS.get(e[0], e[0] or ""), e[1].lower()))
     return out
@@ -159,6 +196,23 @@ def _event_meta(folder):
     return ""
 
 
+def _event_writeups(folder, files, page):
+    by_name = {n: cat for cat, names in CATEGORIES.get(folder, {}).items() for n in names}
+    entries = sorted(
+        ((CATEGORY_LABELS.get(cat, cat or by_name.get(name, "")), name, src)
+         for cat, name, src in _EVENTS[folder]),
+        key=lambda e: (e[0], e[1].lower()))
+    flat = not any(cat for cat, _, _ in entries)
+    rows, last = [], None
+    for cat, name, src in entries:
+        meta = "" if flat else '<span class="row__meta%s">%s</span>' % (
+            " row__meta--same" if cat == last else "", _esc(cat))
+        rows.append('<li><a href="%s">%s<span class="row__name">%s</span></a></li>'
+                    % (_url(files, src, page), meta, _esc(name)))
+        last = cat
+    return '<ul class="rows rows--writeups%s">\n%s\n</ul>' % (" rows--flat" if flat else "", "\n".join(rows))
+
+
 # ------------------------------------------------------------------- hook --
 def on_page_markdown(markdown, page, config, files):
     if "<!--" not in markdown:
@@ -170,6 +224,11 @@ def on_page_markdown(markdown, page, config, files):
     if "<!-- EVENT_META -->" in markdown:
         folder = page.file.src_uri.split("/")[0]
         markdown = markdown.replace("<!-- EVENT_META -->", _event_meta(folder) if folder in _EVENTS else "")
+
+    if "<!-- EVENT_WRITEUPS -->" in markdown:
+        folder = page.file.src_uri.split("/")[0]
+        markdown = markdown.replace(
+            "<!-- EVENT_WRITEUPS -->", _event_writeups(folder, files, page) if folder in _EVENTS else "")
 
     if "<!-- CTF_COUNT -->" in markdown:
         markdown = markdown.replace("<!-- CTF_COUNT -->", str(sum(len(v) for v in _EVENTS.values())))

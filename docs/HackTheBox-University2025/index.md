@@ -2,30 +2,4 @@
 
 <!-- EVENT_META -->
 
-## Forensics
-
-| Challenge | Description |
-|-----------|-------------|
-| [a_trail_of_snow_and_deception](./forensics/a_trail_of_snow_and_deception/description/) | Digital forensics investigation with artifact correlation. |
-| [santa_giveaway](./forensics/santa_giveaway/description/) | File analysis and extraction with a cleaner evidence chain. |
-
-## Pwn
-
-| Challenge | Description |
-|-----------|-------------|
-| [feel_my_terror](./pwn/feel_my_terror/description/) | Binary exploitation with a straightforward but competition-grade path. |
-| [shl33t](./pwn/shl33t/description/) | Shellcode injection and execution constraints. |
-| [starshard_core](./pwn/starshard_core/description/) | Core-dump analysis feeding back into exploitation. |
-
-## Reverse Engineering
-
-| Challenge | Description |
-|-----------|-------------|
-| [cloudy_core](./reverse_engineering/cloudy_core/description/) | Binary analysis with emphasis on behavioral recovery. |
-| [startshard_reassembly](./reverse_engineering/startshard_reassembly/description/) | Assembly-level reconstruction and reasoning from fragmented logic. |
-
-## Web
-
-| Challenge | Description |
-|-----------|-------------|
-| [dead_route](./web/dead_route/description/) | Routing abuse and request-handling weaknesses in a focused web target. |
+<!-- EVENT_WRITEUPS -->

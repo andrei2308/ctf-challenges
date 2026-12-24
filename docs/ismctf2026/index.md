@@ -7,4 +7,7 @@ During the event, all the challenges were one-shotted by AI agents, ~70 challeng
 This being said, I took my time and solved some of the challenges without any LLM's. The writeups are also made by hand.
 
 Overall, after solving some of the challenges myself, I found them interesting and fun to do in spare time. Here you can scroll through the writeups.
+
 <!-- EVENT_META -->
+
+<!-- EVENT_WRITEUPS -->

@@ -63,6 +63,7 @@ extra_css:
 
 extra_javascript:
   - assets/javascripts/console.js
+  - assets/javascripts/scene.js
 
 markdown_extensions:
   - attr_list

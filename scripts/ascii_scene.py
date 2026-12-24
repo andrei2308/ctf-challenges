@@ -4,7 +4,11 @@ colour spans (classes: m=moon, w=wire, p=pole, b=building, l=lit window,
 s=star, c=cat, g=the green window). Colours live in extra.css (.nightscape).
 
 Regenerate: python scripts/ascii_scene.py > scene.html, then paste the output
-between <pre aria-hidden="true"> and </pre> in docs/index.md."""
+between <pre aria-hidden="true"> and </pre> in docs/index.md.
+
+docs/assets/javascripts/scene.js animates the result: keep its MOON numbers in
+step with mcx, mcy, mr below, windows as single "." / "#" cells, and the cat's
+eyes as "-.-"."""
 import math
 import random
 
